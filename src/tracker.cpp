@@ -14,8 +14,8 @@ Tracker::Tracker(const QString &kind, const QString &title, const QString &from,
     : QObject(parent)
 {
     static int number = 0;
-    m_own = u"/io/github/jvwaldrich0/VitroConvert/Job%1"_s.arg(++number);
-    m_about = {{u"title"_s, title}, {u"descriptionLabel1"_s, tr("Source")}, {u"descriptionValue1"_s, from}, {u"descriptionLabel2"_s, tr("Destination")}, {u"descriptionValue2"_s, to}, {u"vitroJob"_s, kind}, {u"vitroCancel"_s, m_own}};
+    m_own = u"/lu/waldrich/Convert/Job%1"_s.arg(++number);
+    m_about = {{u"title"_s, title}, {u"descriptionLabel1"_s, tr("Source")}, {u"descriptionValue1"_s, from}, {u"descriptionLabel2"_s, tr("Destination")}, {u"descriptionValue2"_s, to}, {u"waldrichJob"_s, kind}, {u"waldrichCancel"_s, m_own}};
     m_wait.setSingleShot(true); // what is done in a moment isn't worth a notice
     connect(&m_wait, &QTimer::timeout, this, &Tracker::begin);
     m_wait.start(500);

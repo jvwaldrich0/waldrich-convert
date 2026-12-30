@@ -5,7 +5,7 @@
 # usage: install.sh [--remove]
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd); build=$here/build
-prefix=$HOME/.local; data=${XDG_DATA_HOME:-$prefix/share}; id=io.github.jvwaldrich0.VitroConvert
+prefix=$HOME/.local; data=${XDG_DATA_HOME:-$prefix/share}; id=lu.waldrich.Convert
 desktop=$data/applications/$id.desktop; icon=$data/icons/hicolor/scalable/apps/$id.svg; menus=$data/kio/servicemenus
 
 refresh() { # the menu and the icons, where these tools exist
@@ -15,9 +15,9 @@ refresh() { # the menu and the icons, where these tools exist
 
 case ${1:-} in
 --remove)
-    rm -f "$prefix/bin/vitro-convert" "$desktop" "$icon" "$menus/vitro-convert.desktop" "$menus/vitro-convert-documents.desktop"
+    rm -f "$prefix/bin/waldrich-convert" "$desktop" "$icon" "$menus/waldrich-convert.desktop" "$menus/waldrich-convert-documents.desktop"
     refresh
-    echo "Removed. All that you converted is as it was; your choices are still in ${XDG_CONFIG_HOME:-$HOME/.config}/vitro-convert."
+    echo "Removed. All that you converted is as it was; your choices are still in ${XDG_CONFIG_HOME:-$HOME/.config}/waldrich-convert."
     exit ;;
 "") ;;
 *)
@@ -26,18 +26,18 @@ case ${1:-} in
 esac
 
 cmake -S "$here" -B "$build" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$prefix" > /dev/null
-cmake --build "$build" -j"${JOBS:-$(nproc)}" --target vitro-convert > /dev/null
+cmake --build "$build" -j"${JOBS:-$(nproc)}" --target waldrich-convert > /dev/null
 # install replaces the file instead of writing into it, so an open window goes on
-install -Dm755 "$build/vitro-convert" "$prefix/bin/vitro-convert"
+install -Dm755 "$build/waldrich-convert" "$prefix/bin/waldrich-convert"
 install -Dm644 "$build/$id.desktop" "$desktop"
 install -Dm644 "$here/data/icon.svg" "$icon"
 # the entry in Dolphin; it runs only those that are marked as programs. The one for documents only when they can be converted
-install -Dm755 "$build/menu-files.desktop" "$menus/vitro-convert.desktop"
+install -Dm755 "$build/menu-files.desktop" "$menus/waldrich-convert.desktop"
 if command -v soffice > /dev/null || command -v pandoc > /dev/null; then
-    install -Dm755 "$build/menu-documents.desktop" "$menus/vitro-convert-documents.desktop"
+    install -Dm755 "$build/menu-documents.desktop" "$menus/waldrich-convert-documents.desktop"
 else
-    rm -f "$menus/vitro-convert-documents.desktop"
+    rm -f "$menus/waldrich-convert-documents.desktop"
     echo "To convert documents too, install LibreOffice or Pandoc, and run this again for the entry in Dolphin."
 fi
 refresh
-echo "Installed. It is in the applications menu as Vitro Convert."
+echo "Installed. It is in the applications menu as Convert."

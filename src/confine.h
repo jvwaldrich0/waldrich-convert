@@ -10,7 +10,7 @@ namespace Confine
 constexpr int Input = 10;
 inline constexpr char InputPath[] = "/proc/self/fd/10";
 
-// vitro-convert --confined INPUT WORK CONFIG MEGABYTES BYTES SECONDS gpu|- PROGRAM ARGUMENTS...
+// waldrich-convert --confined INPUT WORK CONFIG MEGABYTES BYTES SECONDS gpu|- PROGRAM ARGUMENTS...
 // INPUT may be empty; 0 is no limit. Only comes back when it fails: 121 is that it can't be confined, 122 that the file
 // can't be read, 123 the work folder, 124 the program.
 enum Failure { Unconfined = 121, NoInput, NoWork, NoProgram };

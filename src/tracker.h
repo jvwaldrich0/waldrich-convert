@@ -10,11 +10,11 @@
 
 // Tells the desktop how a task goes, by the way of KDE's own jobs, so Plasma shows it with its copies and downloads, and
 // Dynamic Island on its pill. Both can cancel it: Plasma answers through its view, and who only watches the bus through
-// the object whose path is in "vitroCancel".
+// the object whose path is in "waldrichCancel".
 class Tracker : public QObject
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "io.github.jvwaldrich0.Vitro.Job")
+    Q_CLASSINFO("D-Bus Interface", "lu.waldrich.Job")
 
 public:
     // "kind" is "convert"

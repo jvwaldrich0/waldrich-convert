@@ -17,7 +17,7 @@
 
 using namespace Qt::StringLiterals;
 
-// There is one window. A second start, by the menu of Dolphin or by Dynamic Island, gives it the files.
+// There is one window. A second start, by the menu of Dolphin or by Waldrich Island, gives it the files.
 class Door : public QObject
 {
     Q_OBJECT

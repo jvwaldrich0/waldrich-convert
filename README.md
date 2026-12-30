@@ -71,9 +71,9 @@ On 16 threads, without a graphics card. Each number is the middle one of five:
 - It adds about a tenth of a second to a file, to shut the engine in and to look at the result. With many files it is faster: 200 pictures took 3.1 s, and 6.7 s one after the other with ImageMagick alone.
 - The window shows up in 0.11 s and takes 44 MB (PSS), 68 MB with 200 pictures. Converseen: 0.11 to 0.13 s and 59 MB. At rest it uses no processor.
 
-## Dynamic Island
+## Waldrich Island
 
-With [Dynamic Island](https://github.com/jvwaldrich0/dynamic-island) the progress shows there, with a button to stop, and a click on the notice opens the result. Files dropped on the island can be converted from its shelf. Without it, Plasma shows the progress in its own notices.
+With [Waldrich Island](https://github.com/jvwaldrich0/waldrich-island) the progress shows there, with a button to stop, and a click on the notice opens the result. Files dropped on the island can be converted from its shelf. Without it, Plasma shows the progress in its own notices.
 
 ## Not here
 

@@ -21,7 +21,7 @@ using namespace Qt::StringLiterals;
 class Door : public QObject
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "io.github.jvwaldrich0.VitroConvert")
+    Q_CLASSINFO("D-Bus Interface", "lu.waldrich.Convert")
 
 public:
     using QObject::QObject;
@@ -39,18 +39,18 @@ int main(int argc, char *argv[])
         return Confine::run(argc, argv);
 
     QApplication app(argc, argv); // the file dialog of KDE is only for programs with widgets
-    app.setOrganizationName(u"vitro-convert"_s);
-    app.setApplicationName(u"vitro-convert"_s);
+    app.setOrganizationName(u"waldrich-convert"_s);
+    app.setApplicationName(u"waldrich-convert"_s);
     app.setApplicationVersion(QStringLiteral(APP_VERSION));
     app.setDesktopFileName(QStringLiteral(APP_ID));
-    app.setApplicationDisplayName(u"Vitro Convert"_s);
+    app.setApplicationDisplayName(u"Convert"_s);
     app.setWindowIcon(QIcon::fromTheme(QStringLiteral(APP_ID), QIcon(u":/icon.svg"_s)));
     app.setQuitOnLastWindowClosed(false); // it may go on without its window
 
     QTranslator plurals, translator;
-    if (plurals.load(u":/i18n/vitro-convert_en.qm"_s)) // "1 file", "2 files"
+    if (plurals.load(u":/i18n/waldrich-convert_en.qm"_s)) // "1 file", "2 files"
         app.installTranslator(&plurals);
-    if (translator.load(QLocale(), u"vitro-convert"_s, u"_"_s, u":/i18n"_s))
+    if (translator.load(QLocale(), u"waldrich-convert"_s, u"_"_s, u":/i18n"_s))
         app.installTranslator(&translator);
 
     QCommandLineParser parser;
@@ -73,7 +73,7 @@ int main(int argc, char *argv[])
         return 0;
     }
 
-    Stage::ledger = QStandardPaths::writableLocation(QStandardPaths::GenericStateLocation) + u"/vitro-convert/unfinished"_s;
+    Stage::ledger = QStandardPaths::writableLocation(QStandardPaths::GenericStateLocation) + u"/waldrich-convert/unfinished"_s;
     const QFuture<void> sweep = QtConcurrent::run(&Stage::sweep); // what a crash left
     Queue queue;
     queue.add(files);
@@ -84,7 +84,7 @@ int main(int argc, char *argv[])
     QQmlApplicationEngine engine;
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed, &app, [] { QCoreApplication::exit(1); }, Qt::QueuedConnection);
     engine.setInitialProperties({{u"queue"_s, QVariant::fromValue(&queue)}});
-    engine.loadFromModule("VitroConvert", "Main");
+    engine.loadFromModule("WaldrichConvert", "Main");
     if (engine.rootObjects().isEmpty())
         return 1;
     QObject::connect(&door, &Door::asked, &queue, [&](const QStringList &paths) {

@@ -2,7 +2,7 @@
 
 <img src="data/icon.svg" alt="" width="96">
 
-# Vitro Convert
+# Waldrich Convert
 
 **Drop files, choose what they become. Pictures, videos, sound, PDF and documents. For KDE Plasma 6, in dark and light glass.**
 
@@ -60,7 +60,7 @@ What a file is comes from what is in it, not from its name. A format appears onl
 
 On 16 threads, without a graphics card. Each number is the middle one of five:
 
-| | The engine alone | With Vitro Convert |
+| | The engine alone | With Waldrich Convert |
 |---|---|---|
 | A small JPEG to PNG | 31 ms | 95 ms |
 | A photo of 12 megapixels to WebP | 819 ms | 1004 ms |
@@ -86,15 +86,15 @@ You need Linux 6.2 or later with Landlock, Qt 6.9 or later, KWindowSystem 6, CMa
 ```sh
 sudo pacman -S --needed base-devel git cmake qt6-declarative qt6-svg qt6-tools kwindowsystem ffmpeg imagemagick libheif libjxl librsvg ghostscript poppler
 sudo pacman -S --needed libreoffice-fresh pandoc-cli   # for documents, if you like
-git clone https://github.com/jvwaldrich0/vitro-convert
-cd vitro-convert
+git clone https://github.com/jvwaldrich0/waldrich-convert
+cd waldrich-convert
 ./install.sh
 ```
 
 It installs for your user only, in `~/.local`. It doesn't become the default app for anything. If you install LibreOffice or Pandoc later, run `./install.sh` again for the entry in Dolphin; the window finds them by itself. `./install.sh --remove` takes it out.
 
 ```sh
-vitro-convert ~/Pictures/Trip      # a folder, or files
+waldrich-convert ~/Pictures/Trip      # a folder, or files
 ```
 
 ## Keyboard

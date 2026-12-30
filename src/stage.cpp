@@ -49,7 +49,7 @@ static void changeLedger(const std::function<void(QList<QByteArray> &)> &change,
         then();
 }
 
-static const QByteArray mark = ".vitro-convert-";
+static const QByteArray mark = ".waldrich-convert-";
 
 // Never through a link, and only in the folder that is held open
 static void eachIn(int folder, const std::function<void(const char *name, const struct stat &about)> &act)

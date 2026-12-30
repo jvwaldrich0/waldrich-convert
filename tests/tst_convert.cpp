@@ -776,9 +776,9 @@ private Q_SLOTS:
     }
     void swept() // what a crash left goes away with the next start, and only that
     {
-        const QString kept = at(u".vitro-convert-mine"_s);
+        const QString kept = at(u".waldrich-convert-mine"_s);
         QVERIFY(QDir().mkpath(kept));
-        QVERIFY(write(u".vitro-convert-mine/a"_s, "a"));
+        QVERIFY(write(u".waldrich-convert-mine/a"_s, "a"));
         QString left;
         {
             const pid_t child = fork();
@@ -795,7 +795,7 @@ private Q_SLOTS:
         }
         QCOMPARE(names().size(), 2);
         Stage::sweep();
-        QCOMPARE(names(), QStringList{u".vitro-convert-mine"_s});
+        QCOMPARE(names(), QStringList{u".waldrich-convert-mine"_s});
         QVERIFY(QFile::exists(kept + u"/a"_s));
     }
 
@@ -896,7 +896,7 @@ private Q_SLOTS:
         QCOMPARE(tried(u"echo x > made && cat made"_s).second, QByteArray("x"));
         const QString mine = at(u"mine.txt"_s);
         for (const QString &bad : {u"cat '%1'"_s.arg(mine), u"echo x >> '%1'"_s.arg(mine), u"rm '%1'"_s.arg(mine), u"mv '%1' ."_s.arg(mine), u"ln '%1' x"_s.arg(mine), u"chmod 0 '%1'"_s.arg(mine), u"touch '%1'"_s.arg(mine), u"touch '%1x'"_s.arg(mine), u"ls '%1'"_s.arg(m_folder->path()), u"cat /etc/passwd"_s, u"ls /home"_s, u"ls /etc"_s,
-                 u"echo x > /proc/self/fd/10"_s, u"echo x > /tmp/vitro-hacked"_s, u"exec 3<>/dev/tcp/127.0.0.1/9"_s, u"ln -s /etc x"_s, u"mkfifo x"_s, u"kill -0 $PPID"_s, u"cat /proc/$PPID/environ"_s, u"unshare -U true"_s, u"ls /run/user"_s})
+                 u"echo x > /proc/self/fd/10"_s, u"echo x > /tmp/waldrich-hacked"_s, u"exec 3<>/dev/tcp/127.0.0.1/9"_s, u"ln -s /etc x"_s, u"mkfifo x"_s, u"kill -0 $PPID"_s, u"cat /proc/$PPID/environ"_s, u"unshare -U true"_s, u"ls /run/user"_s})
             QVERIFY2(tried(bad + u" 2>/dev/null"_s).first == Run::Failed, qPrintable(bad));
         QCOMPARE(tried(u"env | grep -c DBUS; true"_s).second, QByteArray("0"));
         QCOMPARE(tried(u"nice"_s).second, QByteArray::number(qMin(19, 15 + 0)));
@@ -1079,7 +1079,7 @@ int main(int argc, char **argv)
         qputenv("QT_QPA_PLATFORM", "offscreen");
     qputenv("DBUS_SESSION_BUS_ADDRESS", "unix:path=/nonexistent"); // no notice in the session of the person
     QApplication app(argc, argv);
-    QCoreApplication::setOrganizationName(u"vitro-convert-test"_s);
+    QCoreApplication::setOrganizationName(u"waldrich-convert-test"_s);
     TestConvert test;
     return QTest::qExec(&test, argc, argv);
 }

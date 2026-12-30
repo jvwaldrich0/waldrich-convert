@@ -131,7 +131,7 @@ private Q_SLOTS:
             }
         }
         QVERIFY(types > 30);
-        QFile app(QStringLiteral(MENUS "/vitro-convert.desktop.in"));
+        QFile app(QStringLiteral(MENUS "/waldrich-convert.desktop.in"));
         QVERIFY(app.open(QFile::ReadOnly));
         QVERIFY(!app.readAll().contains("\nMimeType=")); // it never becomes the program that opens a file
     }

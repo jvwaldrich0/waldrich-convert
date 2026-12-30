@@ -14,7 +14,7 @@ Window {
 
     flags: Qt.Window | Qt.FramelessWindowHint
     color: "transparent"
-    title: (queue.busy ? Math.floor(queue.part * 100) + " % — " : "") + "Vitro Convert"
+    title: (queue.busy ? Math.floor(queue.part * 100) + " % — " : "") + "Convert"
     width: 860
     height: 640
     minimumWidth: 340
@@ -145,7 +145,7 @@ Window {
         id: main
         enabled: !window.sheetOpen // or Tab would leave the sheet
         anchors { fill: parent; margins: 12; topMargin: 10 }
-        Text { x: 72; height: 30; verticalAlignment: Text.AlignVCenter; text: "Vitro Convert"; color: Theme.text; font { pixelSize: 15; weight: Font.DemiBold } }
+        Text { x: 72; height: 30; verticalAlignment: Text.AlignVCenter; text: "Convert"; color: Theme.text; font { pixelSize: 15; weight: Font.DemiBold } }
         Row {
             anchors.right: parent.right
             y: 1

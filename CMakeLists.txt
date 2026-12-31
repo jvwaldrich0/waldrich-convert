@@ -11,6 +11,7 @@ endif()
 
 find_package(Qt6 6.9 REQUIRED COMPONENTS Quick Svg DBus Concurrent Widgets LinguistTools)
 find_package(Qt6 OPTIONAL_COMPONENTS Test)
+find_package(KF6Config REQUIRED)
 find_package(KF6WindowSystem REQUIRED)
 include(GNUInstallDirs)
 qt_standard_project_setup(REQUIRES 6.9 I18N_TRANSLATED_LANGUAGES pt es)
@@ -19,11 +20,11 @@ file(GLOB QML_FILES RELATIVE ${CMAKE_SOURCE_DIR} CONFIGURE_DEPENDS qml/*.qml)
 set_source_files_properties(qml/Theme.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 set(CORE src/confine.h src/confine.cpp src/stage.h src/stage.cpp src/run.h src/run.cpp src/formats.h src/formats.cpp src/engines.h src/engines.cpp
     src/work.h src/work.cpp src/tracker.h src/tracker.cpp src/queue.h src/queue.cpp)
-set(LIBS Qt6::Quick Qt6::Svg Qt6::DBus Qt6::Concurrent Qt6::Widgets KF6::WindowSystem)
+set(LIBS Qt6::Quick Qt6::Svg Qt6::DBus Qt6::Concurrent Qt6::Widgets KF6::ConfigCore KF6::WindowSystem)
 
 qt_add_executable(waldrich-convert src/main.cpp)
 qt_add_qml_module(waldrich-convert URI WaldrichConvert
-    SOURCES ${CORE} src/frame.h src/frame.cpp src/mark.h src/mark.cpp
+    SOURCES ${CORE} src/desktop.h src/desktop.cpp src/frame.h src/frame.cpp src/mark.h src/mark.cpp
     QML_FILES ${QML_FILES})
 target_include_directories(waldrich-convert PRIVATE src)
 target_compile_definitions(waldrich-convert PRIVATE APP_ID="${APP_ID}" APP_VERSION="${PROJECT_VERSION}")
@@ -43,6 +44,11 @@ if(TARGET Qt6::Test)
         add_test(NAME ${name} COMMAND tst_${name})
         set_tests_properties(${name} PROPERTIES TIMEOUT 1500 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
     endforeach()
+    qt_add_executable(tst_look EXCLUDE_FROM_ALL tests/tst_look.cpp src/desktop.h src/desktop.cpp)
+    target_include_directories(tst_look PRIVATE src)
+    target_compile_options(tst_look PRIVATE -Wall -Wextra)
+    target_link_libraries(tst_look PRIVATE Qt6::Gui Qt6::Qml Qt6::Test KF6::ConfigCore)
+    add_test(NAME look COMMAND dbus-run-session -- $<TARGET_FILE:tst_look>) # on a bus of its own, away from the desktop
 endif()
 
 configure_file(data/waldrich-convert.desktop.in ${APP_ID}.desktop @ONLY)

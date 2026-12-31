@@ -81,10 +81,10 @@ Choosing the format for each file by itself, trimming, turning, cropping, joinin
 
 ## Install
 
-You need Linux 6.2 or later with Landlock, Qt 6.9 or later, KWindowSystem 6, CMake and a C++20 compiler. On Arch Linux:
+You need Linux 6.2 or later with Landlock, Qt 6.9 or later, KConfig 6, KWindowSystem 6, CMake and a C++20 compiler. On Arch Linux:
 
 ```sh
-sudo pacman -S --needed base-devel git cmake qt6-declarative qt6-svg qt6-tools kwindowsystem ffmpeg imagemagick libheif libjxl librsvg ghostscript poppler
+sudo pacman -S --needed base-devel git cmake qt6-declarative qt6-svg qt6-tools kconfig kwindowsystem ffmpeg imagemagick libheif libjxl librsvg ghostscript poppler
 sudo pacman -S --needed libreoffice-fresh pandoc-cli   # for documents, if you like
 git clone https://github.com/jvwaldrich0/waldrich-convert
 cd waldrich-convert

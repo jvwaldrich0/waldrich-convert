@@ -24,8 +24,8 @@ Item {
         spacing: 8
         Row {
             spacing: 8
-            Glyph { anchors.verticalCenter: parent.verticalCenter; name: group.app.kindGlyph(group.kind); size: 18; color: Theme.dim }
-            Text { text: group.app.kindName(group.kind); color: Theme.text; font { pixelSize: 15; weight: Font.DemiBold } Accessible.role: Accessible.Heading; Accessible.name: text }
+            Glyph { anchors.verticalCenter: parent.verticalCenter; name: group.app.kindGlyph(group.kind); size: Theme.px(18); color: Theme.dim }
+            Text { text: group.app.kindName(group.kind); color: Theme.text; font { pixelSize: Theme.px(15); weight: Font.DemiBold } Accessible.role: Accessible.Heading; Accessible.name: text }
         }
         Flow {
             visible: !!group.about

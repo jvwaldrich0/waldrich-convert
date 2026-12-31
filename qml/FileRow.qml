@@ -53,7 +53,7 @@ Rectangle {
         return lost.map(app.lostText).join("  ·  ");
     }
     width: ListView.view.width - 14
-    height: Math.max(58, words.height + 20)
+    height: Math.max(18 + Theme.px(40), words.height + 20)
     radius: 13
     color: current && ListView.view.activeFocus ? Theme.hover : area.containsMouse ? Qt.alpha(Theme.hover, 0.06) : Theme.row
     border.width: current && ListView.view.activeFocus ? 1.5 : 0
@@ -81,27 +81,27 @@ Rectangle {
         id: picture
         x: 9
         anchors.verticalCenter: parent.verticalCenter
-        width: 40
-        height: 40
+        width: Theme.px(40)
+        height: width
         radius: 8.5
         color: row.small ? "transparent" : Theme.action
         Image { anchors.fill: parent; source: row.small; smooth: true; mipmap: true }
-        Glyph { visible: !row.small; anchors.centerIn: parent; name: row.app.kindGlyph(Number(row.kind)); size: 20; color: Theme.dim }
+        Glyph { visible: !row.small; anchors.centerIn: parent; name: row.app.kindGlyph(Number(row.kind)); size: Theme.px(20); color: Theme.dim }
         Rectangle {
             visible: row.stage === Queue.Done || row.bad
             anchors { right: parent.right; bottom: parent.bottom; margins: -5 }
-            width: 18
-            height: 18
-            radius: 9
+            width: Theme.px(18)
+            height: width
+            radius: width / 2
             color: Theme.sheet
-            Glyph { anchors.centerIn: parent; size: 16; name: row.stage === Queue.Done ? (row.warning ? "warning" : "check-circle") : "error"; color: row.stage === Queue.Done ? (row.warning ? Theme.warning : Theme.good) : row.stage === Queue.Failed ? Theme.danger : Theme.warning }
+            Glyph { anchors.centerIn: parent; size: Theme.px(16); name: row.stage === Queue.Done ? (row.warning ? "warning" : "check-circle") : "error"; color: row.stage === Queue.Done ? (row.warning ? Theme.warning : Theme.good) : row.stage === Queue.Failed ? Theme.danger : Theme.warning }
         }
     }
     Column {
         id: words
         anchors { left: picture.right; leftMargin: 13; right: actions.left; rightMargin: 8; verticalCenter: parent.verticalCenter }
         spacing: 3
-        Text { width: parent.width; elide: Text.ElideMiddle; maximumLineCount: 1; text: row.name.replace(/[\r\n]+/g, " "); textFormat: Text.PlainText; color: Theme.text; font { pixelSize: 13; weight: Font.Medium } }
+        Text { width: parent.width; elide: Text.ElideMiddle; maximumLineCount: 1; text: row.name.replace(/[\r\n]+/g, " "); textFormat: Text.PlainText; color: Theme.text; font { pixelSize: Theme.px(13); weight: Font.Medium } }
         Item {
             visible: row.working
             width: parent.width
@@ -110,14 +110,14 @@ Rectangle {
                 Rectangle { visible: row.part >= 0; width: Math.max(5, parent.width * Math.max(0, row.part)); height: 5; radius: 2.5; color: Theme.accent; Behavior on width { NumberAnimation { duration: Theme.slow } } }
             }
         }
-        Text { width: parent.width; elide: row.stage === Queue.Done ? Text.ElideMiddle : Text.ElideRight; wrapMode: row.bad ? Text.Wrap : Text.NoWrap; maximumLineCount: row.bad ? 3 : 1; text: row.line.replace(/[\r\n]+/g, " "); textFormat: Text.PlainText; color: row.stage === Queue.Failed ? Theme.danger : Theme.dim; font.pixelSize: 12; font.features: { "tnum": 1 } }
-        Text { visible: text !== ""; width: parent.width; wrapMode: Text.Wrap; text: row.note; textFormat: Text.PlainText; color: Theme.warning; font.pixelSize: 11 }
+        Text { width: parent.width; elide: row.stage === Queue.Done ? Text.ElideMiddle : Text.ElideRight; wrapMode: row.bad ? Text.Wrap : Text.NoWrap; maximumLineCount: row.bad ? 3 : 1; text: row.line.replace(/[\r\n]+/g, " "); textFormat: Text.PlainText; color: row.stage === Queue.Failed ? Theme.danger : Theme.dim; font.pixelSize: Theme.px(12); font.features: { "tnum": 1 } }
+        Text { visible: text !== ""; width: parent.width; wrapMode: Text.Wrap; text: row.note; textFormat: Text.PlainText; color: Theme.warning; font.pixelSize: Theme.px(11) }
     }
     Row {
         id: actions
         anchors { right: parent.right; rightMargin: 8; verticalCenter: parent.verticalCenter }
         spacing: 2
-        Text { visible: row.copied && row.stage === Queue.Ready && !row.problem && row.width > 460; anchors.verticalCenter: parent.verticalCenter; rightPadding: 6; text: qsTr("copied without loss"); color: Theme.faint; font.pixelSize: 11 }
+        Text { visible: row.copied && row.stage === Queue.Ready && !row.problem && row.width > Theme.px(460); anchors.verticalCenter: parent.verticalCenter; rightPadding: 6; text: qsTr("copied without loss"); color: Theme.faint; font.pixelSize: Theme.px(11) }
         GlyphButton { visible: row.stage === Queue.Done; glyph: "open-in-new"; label: qsTr("Open"); onClicked: row.app.queue.open(row.key) }
         GlyphButton { visible: row.stage === Queue.Done; glyph: "folder-open"; label: qsTr("Show in its folder"); onClicked: row.app.queue.show(row.key) }
         GlyphButton { visible: row.stage === Queue.Failed && row.detail !== ""; glyph: "info"; label: qsTr("What the engine said"); onClicked: row.app.explain(row) }

@@ -7,7 +7,7 @@ Window {
     id: window
     required property Queue queue
     readonly property bool filled: visibility === Window.Maximized || visibility === Window.FullScreen
-    readonly property bool compact: width < 620
+    readonly property bool compact: width < Theme.px(620)
     readonly property bool sheetOpen: question.open || picker.open || about.open
     readonly property bool dragging: drop.containsDrag
     readonly property var current: list.currentItem
@@ -17,8 +17,8 @@ Window {
     title: (queue.busy ? Math.floor(queue.part * 100) + " % — " : "") + "Convert"
     width: 860
     height: 640
-    minimumWidth: 340
-    minimumHeight: 420
+    minimumWidth: Math.max(340, Theme.px(340))
+    minimumHeight: Math.max(420, Math.min(Theme.px(420), Screen.desktopAvailableHeight * 0.9))
     visible: true
     onClosing: event => {
         if (!queue.busy)
@@ -136,7 +136,7 @@ Window {
                 window.startSystemMove();
         }
         onDoubleClicked: mouse => {
-            if (mouse.y < 48)
+            if (mouse.y < 18 + Theme.px(30))
                 window.filled ? window.showNormal() : window.showMaximized();
         }
     }
@@ -145,7 +145,7 @@ Window {
         id: main
         enabled: !window.sheetOpen // or Tab would leave the sheet
         anchors { fill: parent; margins: 12; topMargin: 10 }
-        Text { x: 72; height: 30; verticalAlignment: Text.AlignVCenter; text: "Convert"; color: Theme.text; font { pixelSize: 15; weight: Font.DemiBold } }
+        Text { x: 72; height: Theme.px(30); verticalAlignment: Text.AlignVCenter; text: "Convert"; color: Theme.text; font { pixelSize: Theme.px(15); weight: Font.DemiBold } }
         Row {
             anchors.right: parent.right
             y: 1
@@ -156,7 +156,7 @@ Window {
         Rectangle { // what has to be known
             id: bar
             readonly property string words: !window.queue.confined ? qsTr("This system can't shut the engines in (Linux 6.2 with Landlock is needed), so nothing is converted.") : window.queue.lacking.map(tool => qsTr("%1 isn't installed. The package is %2.").arg(window.toolName(tool)).arg(window.queue.package(tool))).join("\n")
-            y: 40
+            y: 10 + Theme.px(30)
             width: parent.width
             height: words ? told.height + 18 : 0
             visible: words !== ""
@@ -165,8 +165,8 @@ Window {
             border.color: Qt.alpha(Theme.warning, 0.35)
             Accessible.role: Accessible.AlertMessage
             Accessible.name: words
-            Glyph { x: 12; anchors.verticalCenter: parent.verticalCenter; size: 18; name: "warning"; color: Theme.warning }
-            Text { id: told; x: 40; anchors.verticalCenter: parent.verticalCenter; width: parent.width - 54; wrapMode: Text.Wrap; text: bar.words; textFormat: Text.PlainText; color: Theme.text; font.pixelSize: 12 }
+            Glyph { x: 12; anchors.verticalCenter: parent.verticalCenter; size: Theme.px(18); name: "warning"; color: Theme.warning }
+            Text { id: told; x: 22 + Theme.px(18); anchors.verticalCenter: parent.verticalCenter; width: parent.width - x - 14; wrapMode: Text.Wrap; text: bar.words; textFormat: Text.PlainText; color: Theme.text; font.pixelSize: Theme.px(12) }
         }
         Start { app: window; visible: !window.queue.count; anchors { fill: parent; topMargin: bar.y + bar.height } }
         ListView {
@@ -197,12 +197,12 @@ Window {
             id: foot
             visible: window.queue.count > 0
             anchors { left: parent.left; right: parent.right; bottom: parent.bottom }
-            height: visible ? 34 + (total.visible ? 24 : 0) : 0
+            height: visible ? Theme.px(34) + (total.visible ? 4 + total.height : 0) : 0
             Item { // all of them
                 id: total
                 visible: window.queue.busy
                 width: parent.width
-                height: 20
+                height: Theme.px(20)
                 Rectangle {
                     y: 2
                     width: parent.width
@@ -215,9 +215,9 @@ Window {
                 }
             }
             Item {
-                y: total.visible ? 24 : 0
+                y: total.visible ? 4 + total.height : 0
                 width: parent.width
-                height: 34
+                height: Theme.px(34)
                 Chip {
                     id: where
                     visible: !window.queue.busy
@@ -232,7 +232,7 @@ Window {
                     elide: Text.ElideRight
                     text: [qsTr("%n file(s) left", "", window.queue.left), Math.floor(window.queue.part * 100) + " %", window.timeLeft(window.queue.seconds)].filter(t => t).join("  ·  ")
                     color: Theme.dim
-                    font { pixelSize: 12; features: { "tnum": 1 } }
+                    font { pixelSize: Theme.px(12); features: { "tnum": 1 } }
                 }
                 Row {
                     id: act
@@ -245,7 +245,7 @@ Window {
             }
         }
     }
-    WindowButtons { x: 18; y: 18.5; window: window }
+    WindowButtons { x: 18; y: 3.5 + Theme.px(15); window: window }
 
     DropArea {
         id: drop
@@ -278,15 +278,15 @@ Window {
                 required property var modelData
                 readonly property bool here: { window.queue.groups; return window.queue.has(modelData[0]); }
                 width: parent.width
-                height: 40
-                Glyph { anchors.verticalCenter: parent.verticalCenter; size: 18; name: tool.here ? "check-circle" : "close"; color: tool.here ? Theme.good : Theme.faint }
+                height: Theme.px(40)
+                Glyph { anchors.verticalCenter: parent.verticalCenter; size: Theme.px(18); name: tool.here ? "check-circle" : "close"; color: tool.here ? Theme.good : Theme.faint }
                 Column {
-                    x: 30
-                    width: parent.width - 30
+                    x: 12 + Theme.px(18)
+                    width: parent.width - x
                     anchors.verticalCenter: parent.verticalCenter
                     spacing: 2
-                    Text { width: parent.width; elide: Text.ElideRight; text: tool.modelData[1]; color: tool.here ? Theme.text : Theme.dim; font.pixelSize: 13 }
-                    Text { width: parent.width; elide: Text.ElideRight; text: window.toolName(tool.modelData[0]) + (tool.here ? "" : "  ·  " + qsTr("not installed, the package is %1").arg(window.queue.package(tool.modelData[0]))); color: Theme.dim; font.pixelSize: 11 }
+                    Text { width: parent.width; elide: Text.ElideRight; text: tool.modelData[1]; color: tool.here ? Theme.text : Theme.dim; font.pixelSize: Theme.px(13) }
+                    Text { width: parent.width; elide: Text.ElideRight; text: window.toolName(tool.modelData[0]) + (tool.here ? "" : "  ·  " + qsTr("not installed, the package is %1").arg(window.queue.package(tool.modelData[0]))); color: Theme.dim; font.pixelSize: Theme.px(11) }
                 }
             }
         }
